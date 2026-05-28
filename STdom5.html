@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kako se osjećaš?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        select {
+            padding: 8px;
+            font-size: 16px;
+        }
+        img {
+            margin-top: 20px;
+            max-width: 300px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Kako se danas osjećaš?</h2>
+
+    <select id="moodSelect" onchange="showGif()">
+        <option value="">Odaberi raspoloženje</option>
+        <option value="happy">Sretno 😊</option>
+        <option value="sad">Tužno 😢</option>
+        <option value="angry">Ljutito 😠</option>
+        <option value="excited">Uzbuđeno 🤩</option>
+    </select>
+
+    <div>
+        <img id="moodGif" src="" alt="Mood GIF">
+    </div>
+
+    <script>
+        function showGif() {
+            const mood = document.getElementById("moodSelect").value;
+            const gif = document.getElementById("moodGif");
+
+            let gifUrl = "";
+
+            if (mood === "happy") {
+                gifUrl = "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+            } else if (mood === "sad") {
+                gifUrl = "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif";
+            } else if (mood === "angry") {
+                gifUrl = "https://media.giphy.com/media/11tTNkNy1SdXGg/giphy.gif";
+            } else if (mood === "excited") {
+                gifUrl = "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif";
+            }
+
+            if (gifUrl) {
+                gif.src = gifUrl;
+                gif.style.display = "block";
+            } else {
+                gif.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
